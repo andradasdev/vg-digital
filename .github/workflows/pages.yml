@@ -1,0 +1,60 @@
+# Publica o jogo no GitHub Pages a cada mudança na main.
+# Os arquivos do jogo chegam aqui pelo workflow "Publicar o jogo no vg-digital"
+# do repositório ronidomingues/vigilante-digital; este só confere e publica.
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# O GITHUB_TOKEN só pode ler o código e publicar no Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; a que está em andamento termina antes da próxima.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Baixar os arquivos do jogo
+        uses: actions/checkout@v7
+
+      - name: Conferir se o jogo está completo
+        run: |
+          set -eu
+          for f in index.html css/tokens.css css/jogo.css js/main.js js/Jogo.js \
+                   assets/sprites/avatar.png assets/audio/acerto.wav \
+                   assets/fontes/AtkinsonHyperlegible-Regular.woff2 LICENSE ATTRIBUTIONS.md; do
+            test -f "$f" || { echo "::error::Falta o arquivo $f"; exit 1; }
+          done
+          # todo script citado no index.html precisa existir
+          grep -oE 'src="js/[^"]+"' index.html | cut -d'"' -f2 | while read -r s; do
+            test -f "$s" || { echo "::error::O index.html carrega $s, que não existe"; exit 1; }
+          done
+
+      - name: Montar o site só com o jogo
+        run: |
+          mkdir -p _site
+          cp -r index.html css js assets LICENSE ATTRIBUTIONS.md _site/
+
+      - name: Preparar o GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publicar
+        id: publicacao
+        uses: actions/deploy-pages@v5
