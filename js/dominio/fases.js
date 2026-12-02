@@ -1,7 +1,7 @@
 /* ==========================================================================
    Vigilante Digital - Configuracao das 3 fases
    --------------------------------------------------------------------------
-   Espelha a tabela `fase` de docs/04-modelagem-dados/03-modelo-fisico-e-DDL.md
+   Espelha a tabela `fase` de docs/dados/03-modelo-fisico-e-DDL.md
 
    Fase 1 e MUST (RF-32). Fases 2 e 3 sao SHOULD (RF-31, DEC-15) e sao a
    valvula de escape de escopo do gatilho de M4.
@@ -24,9 +24,9 @@ VD.fases = [
   {
     "numero": 1,
     "nome": "Mensagens",
-    "ambiente": "Aplicativo de mensagens do celular",
+    "ambiente": "SMS e aplicativos de mensagem",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 2400,
+    "intervalo_geracao_ms": 2200,
     "proporcao_golpes": 0.40,
     "prioridade": "MUST",
     "sinais_predominantes": ["S1", "S5"]
@@ -34,10 +34,10 @@ VD.fases = [
   {
     "numero": 2,
     "nome": "Redes Sociais",
-    "ambiente": "Mural de uma rede social",
+    "ambiente": "Feed de rede social",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 2000,
-    "proporcao_golpes": 0.45,
+    "intervalo_geracao_ms": 1900,
+    "proporcao_golpes": 0.50,
     "prioridade": "SHOULD",
     "sinais_predominantes": ["S3", "S4"]
   },
@@ -46,8 +46,8 @@ VD.fases = [
     "nome": "E-mail e Banco",
     "ambiente": "Caixa de entrada de e-mail",
     "duracao_segundos": 90,
-    "intervalo_geracao_ms": 1800,
-    "proporcao_golpes": 0.50,
+    "intervalo_geracao_ms": 1600,
+    "proporcao_golpes": 0.60,
     "prioridade": "SHOULD",
     "sinais_predominantes": ["S2", "S4", "S5"]
   }
